@@ -77,12 +77,6 @@ header.site{
 
 .hero{
   position:relative;margin-top:18px;border-radius:28px;overflow:hidden;
-  /*
-  ★★★ 【替换位①】首页横幅背景图 ★★★
-  把你自己做好的背景图命名为 hero-bg.png，放到本文件同目录的 assets 文件夹里；
-  或者直接改下面 url("...") 里的图片路径即可。
-  背景上那层浅粉色是半透明遮罩，想完全露出原图可删掉第一行 linear-gradient(...)。
-  */
   border:2px solid #fff;box-shadow:var(--shadow);
   padding:46px 30px 38px;text-align:center;
 }
@@ -138,31 +132,45 @@ header.site{
 }
 .btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(236,115,157,.38)}
 
-/* ============ 详情弹窗（图三样式） ============ */
+/* ============ 详情弹窗（图三样式）【已改】 ============ */
 .detail-overlay{
   position:fixed;inset:0;background:rgba(90,68,80,.35);z-index:80;
   display:none;align-items:center;justify-content:center;padding:22px;
 }
 .detail-overlay.show{display:flex}
 .detail-modal{
-  background:var(--cream);border-radius:26px;max-width:620px;width:100%;
-  max-height:86vh;overflow-y:auto;padding:28px 26px;box-shadow:0 20px 50px rgba(90,68,80,.3);
+  background:var(--cream);border-radius:26px;
+  max-width:90vw;
+  width:100%;
+  max-height:92vh;
+  overflow-y:auto;
+  padding:24px;
+  box-shadow:0 20px 50px rgba(90,68,80,.3);
 }
 .notice-poster{
-  position:relative;border-radius:22px;overflow:hidden;
+  position:relative;border-radius:22px;
   background:linear-gradient(160deg,#fff3f7,#ffe6ee 60%,#fff0f4);
-  border:2px solid #fff;padding:26px 24px;
+  border:2px solid #fff;
+  padding: 16px;
 }
 .detail-img{
-  width:100%;height:180px;object-fit:cover;border-radius:16px;display:block;margin-bottom:18px;
+  width:100%;
+  height:auto;
+  object-fit:contain;
+  border-radius:16px;
+  display:block;
   background:linear-gradient(135deg,#ffe6ee,#ffd3e0);
 }
 .poster-title{
   text-align:center;font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:800;
   font-size:30px;color:var(--pink-500);letter-spacing:2px;text-shadow:0 2px 0 #fff;
+  margin-top:20px;
 }
-.poster-sub{text-align:center;font-size:12px;color:var(--rose-500);letter-spacing:3px;margin:6px 0 18px}
-.poster-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.poster-sub{
+  text-align:center;font-size:12px;color:var(--rose-500);letter-spacing:3px;
+  margin:6px 0 16px;
+}
+.poster-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:18px}
 .poster-box{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:16px}
 .poster-box h4{font-size:14px;color:var(--pink-500);margin-bottom:8px}
 .poster-box p{font-size:12.5px;color:var(--rose-700);line-height:1.8}
@@ -304,13 +312,11 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
 <div class="detail-overlay" id="detailOverlay">
   <div class="detail-modal">
     <div class="notice-poster">
-      <!-- ★★★ 【替换位③】详情弹窗大图：图片在下方 JS 数据里按条目填写路径 ★★★ -->
       <img class="detail-img" id="detailImg" src="" alt="详情图">
       <div class="poster-title" id="detailTitle"></div>
       <div class="poster-sub" id="detailSub"></div>
       <div class="poster-cols" id="detailBoxes"></div>
     </div>
-    <!-- 原为「查看详情」按钮，现改为「返回首页」，点击关闭弹窗并回到首页 -->
     <button class="btn-back" id="btnBackHome">返回首页</button>
   </div>
 </div>
@@ -322,20 +328,12 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
 </footer>
 
 <script>
-/* ================= 数据 =================
-   ★★★ 图片替换说明（所有自有图片都在下面两张表里改路径）★★★
-   · 把做好的图片放进本文件同目录的 assets 文件夹，然后把对应 img 字段改成文件名即可；
-   · 不想分「卡片小图」和「详情大图」时，两张图可以填同一个路径；
-   · 每条详情里的 boxes 就是图三那 2×2 个文字框，h4 是标题、p 是正文，可随意改。
-*/
-
-/* —— 图二：服务图片按钮 —— */
 const SERVICES = [
   {
     id:"s1",
     name:"联系客服", sub:"24 小时在线接待",
-    /* 【替换位②-1】卡片小图 */ img:"assets/service-1.png",
-    /* 【替换位③-1】详情大图 */   detailImg:"assets/service-1-detail.png",
+    img:"assets/service-1.png",
+    detailImg:"assets/service-1-detail.png",
     title:"联系客服", sub:"CONTACT SUPPORT",
     boxes:[
       {h:"📌 服务说明", t:"工作时间内 24 小时在线接待，有任何问题都可以先找客服确认。"},
@@ -347,8 +345,8 @@ const SERVICES = [
   {
     id:"s2",
     name:"KOKO 下单", sub:"点单流程清晰透明",
-    /* 【替换位②-2】卡片小图 */ img:"assets/service-2.png",
-    /* 【替换位③-2】详情大图 */   detailImg:"assets/service-2-detail.png",
+    img:"assets/service-2.png",
+    detailImg:"assets/service-2-detail.png",
     title:"KOKO 下单", sub:"ORDER PROCESS",
     boxes:[
       {h:"📌 下单流程", t:"先选套餐 → 加入购物车 → 复制点单清单 → 发给接待宝宝完成下单。"},
@@ -360,18 +358,18 @@ const SERVICES = [
   {
     id:"s3",
     name:"下单须知", sub:"查看详细点单规则",
-    /* 【替换位②-4】卡片小图 */ img:"images/banbanquanyi.png",
-    /* 【替换位③-4】详情大图 */   detailImg:"images/banbanquanyi.png",
+    img:"images/banbanquanyi.png",
+    detailImg:"images/banbanquanyi.png",
     title:"标准权益", sub:"STANDARD BENEFITS",
+    boxes:[]
   }
 ];
 
-/* —— 图五：套餐卡片 —— */
 const PRODUCTS = [
   {
     id:"p1", name:"甜欣体验单", cat:"三角洲", price:"58R起", desc:"新手陪玩体验，含一局语音开黑。",
-    /* 【替换位④-1】卡片封面图 */ img:"assets/product-1.png",
-    /* 【替换位⑤-1】详情大图 */   detailImg:"assets/product-1-detail.png",
+    img:"assets/product-1.png",
+    detailImg:"assets/product-1-detail.png",
     boxes:[
       {h:"📌 套餐内容", t:"新手陪玩体验一局，含语音开黑，适合第一次来的板板。"},
       {h:"🎮 对应游戏", t:"三角洲行动。"},
@@ -381,8 +379,8 @@ const PRODUCTS = [
   },
   {
     id:"p2", name:"甜欣趣味单合集", cat:"三角洲", price:"29.9R起", desc:"趣味互动小套餐，氛围拉满。",
-    /* 【替换位④-2】卡片封面图 */ img:"assets/product-2.png",
-    /* 【替换位⑤-2】详情大图 */   detailImg:"assets/product-2-detail.png",
+    img:"assets/product-2.png",
+    detailImg:"assets/product-2-detail.png",
     boxes:[
       {h:"📌 套餐内容", t:"趣味互动小套餐，聊天开黑均可，氛围轻松拉满。"},
       {h:"🎮 对应游戏", t:"三角洲行动。"},
@@ -392,8 +390,8 @@ const PRODUCTS = [
   },
   {
     id:"p3", name:"甜欣招募令", cat:"三角洲", price:"加入我们吧", desc:"招新陪玩与接待宝宝，速来。",
-    /* 【替换位④-3】卡片封面图 */ img:"assets/product-3.png",
-    /* 【替换位⑤-3】详情大图 */   detailImg:"assets/product-3-detail.png",
+    img:"assets/product-3.png",
+    detailImg:"assets/product-3-detail.png",
     boxes:[
       {h:"📌 招募说明", t:"长期招新陪玩与接待宝宝，想加入的板板先联系客服咨询。"},
       {h:"🎮 对接方向", t:"三角洲行动方向，语音互动与氛围营业。"},
@@ -403,8 +401,8 @@ const PRODUCTS = [
   },
   {
     id:"p4", name:"小樱专属礼包", cat:"无畏契约", price:"66R起", desc:"开黑礼包 + 专属名片装饰。",
-    /* 【替换位④-4】卡片封面图 */ img:"assets/product-4.png",
-    /* 【替换位⑤-4】详情大图 */   detailImg:"assets/product-4-detail.png",
+    img:"assets/product-4.png",
+    detailImg:"assets/product-4-detail.png",
     boxes:[
       {h:"📌 套餐内容", t:"开黑礼包 + 专属名片装饰，陪玩一局无畏契约。"},
       {h:"🎮 对应游戏", t:"无畏契约。"},
@@ -414,8 +412,8 @@ const PRODUCTS = [
   },
   {
     id:"p5", name:"兔兔陪伴单", cat:"无畏契约", price:"39R起", desc:"温柔陪伴一局，聊天开黑均可。",
-    /* 【替换位④-5】卡片封面图 */ img:"assets/product-5.png",
-    /* 【替换位⑤-5】详情大图 */   detailImg:"assets/product-5-detail.png",
+    img:"assets/product-5.png",
+    detailImg:"assets/product-5-detail.png",
     boxes:[
       {h:"📌 套餐内容", t:"温柔陪伴一局，聊天、开黑均可，节奏轻松不压力。"},
       {h:"🎮 对应游戏", t:"无畏契约。"},
@@ -425,8 +423,8 @@ const PRODUCTS = [
   },
   {
     id:"p6", name:"云朵守护单", cat:"无畏契约", price:"49R起", desc:"护航陪玩，安心上分。",
-    /* 【替换位④-6】卡片封面图 */ img:"assets/product-6.png",
-    /* 【替换位⑤-6】详情大图 */   detailImg:"assets/product-6-detail.png",
+    img:"assets/product-6.png",
+    detailImg:"assets/product-6-detail.png",
     boxes:[
       {h:"📌 套餐内容", t:"护航陪玩，安心上分，全程陪同对局。"},
       {h:"🎮 对应游戏", t:"无畏契约。"},
@@ -436,26 +434,17 @@ const PRODUCTS = [
   }
 ];
 
-/* ================= 状态 ================= */
 const state = { view:"home", cart:[] };
-
-/* ================= 工具 ================= */
 const $ = (s)=>document.querySelector(s);
 const main = $("#main");
 
-/* ================= 视图：首页 ================= */
 function renderHome(){
   main.innerHTML = `
   <section class="section">
     <p class="greeting">亲爱的宝宝 <span class="heart">♡</span> 欢迎来到豆沙了电竞，希望板板们在豆沙了电竞玩得开心～</p>
-
-      <!-- 【替换位①】横幅背景图：路径写在上方 .hero 的 CSS 里 -->
      <div class="hero">
      <img src="images/touxiang.png" alt="横幅" class="hero-img">
-    <!-- 你原来的文字内容 -->
     </div>
-
-    <!-- 图二：服务图片按钮，点击打开图三样式详情弹窗 -->
     <div class="services">
       ${SERVICES.map(s=>`
         <button class="service-card" data-detail="${s.id}" data-kind="service">
@@ -464,8 +453,6 @@ function renderHome(){
         </button>`).join("")}
     </div>
   </section>
-
-  <!-- 图四的「小樱推荐」标题区已按要求整体删除；下方直接展示图五套餐卡片 -->
   <section class="section">
     <div class="product-grid">
       ${PRODUCTS.map(p=>productCard(p)).join("")}
@@ -491,20 +478,24 @@ function productCard(p){
   </div>`;
 }
 
-/* ================= 详情弹窗 ================= */
 function openDetail(item){
   $("#detailImg").src = item.detailImg || item.img;
   $("#detailTitle").textContent = item.title || item.name;
   $("#detailSub").textContent  = item.sub || item.cat || "";
-  $("#detailBoxes").innerHTML = item.boxes.map(b=>`
-    <div class="poster-box"><h4>${b.h}</h4><p>${b.t}</p></div>`).join("");
+  if(item.boxes && item.boxes.length > 0){
+    $("#detailBoxes").innerHTML = item.boxes.map(b=>`
+      <div class="poster-box"><h4>${b.h}</h4><p>${b.t}</p></div>`).join("");
+    $("#detailBoxes").style.display = "grid";
+  }else{
+    $("#detailBoxes").innerHTML = "";
+    $("#detailBoxes").style.display = "none";
+  }
   $("#detailOverlay").classList.add("show");
 }
 function closeDetail(){
   $("#detailOverlay").classList.remove("show");
 }
 
-/* ================= 购物车 ================= */
 function findProduct(id){ return PRODUCTS.find(p=>p.id===id); }
 function addToCart(id){
   const p = findProduct(id);
@@ -543,7 +534,6 @@ function updateCart(){
   $("#cartTotal").textContent = `${count} 件商品`;
 }
 
-/* ================= 事件绑定 ================= */
 document.addEventListener("click", e=>{
   const add = e.target.closest("[data-add]");
   if(add){ addToCart(add.dataset.add); return; }
@@ -555,7 +545,6 @@ document.addEventListener("click", e=>{
   }
   const rm = e.target.closest("[data-remove]");
   if(rm){ state.cart = state.cart.filter(i=>i.id!==rm.dataset.remove); updateCart(); return; }
-  // 打开详情弹窗（服务按钮 / 套餐封面）
   const detail = e.target.closest("[data-detail]");
   if(detail){
     const id = detail.dataset.detail;
@@ -567,7 +556,6 @@ document.addEventListener("click", e=>{
   }
 });
 
-/* 返回首页：关闭弹窗并回到首页视图 */
 $("#btnBackHome").addEventListener("click", ()=>{
   closeDetail();
   state.view = "home";
@@ -576,7 +564,6 @@ $("#btnBackHome").addEventListener("click", ()=>{
 });
 $("#detailOverlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeDetail(); });
 
-/* 导航 */
 document.querySelectorAll(".nav-item").forEach(b=>{
   b.addEventListener("click",()=>{
     state.view = b.dataset.view;
@@ -586,7 +573,6 @@ document.querySelectorAll(".nav-item").forEach(b=>{
 });
 $("#navToggle").addEventListener("click",()=>$("#navMenu").classList.toggle("open"));
 
-/* 抽屉开合 */
 $("#cartFab").addEventListener("click",()=>{
   $("#cartDrawer").classList.add("show");
   $("#cartOverlay").classList.add("show");
@@ -598,10 +584,8 @@ function closeCart(){
 $("#cartClose").addEventListener("click",closeCart);
 $("#cartOverlay").addEventListener("click",closeCart);
 
-/* 清空 */
 $("#cartClear").addEventListener("click",()=>{ state.cart=[]; updateCart(); });
 
-/* 复制点单清单 */
 $("#btnCheckout").addEventListener("click",()=>{
   if(!state.cart.length){ showToast("购物车还是空的哦","💗"); return; }
   const lines = state.cart.map(i=>`· ${i.name}（${i.cat}）× ${i.qty}　${i.price}`);
@@ -615,7 +599,6 @@ $("#btnCheckout").addEventListener("click",()=>{
   }
 });
 
-/* Toast */
 let toastTimer;
 function showToast(msg="已加入我的购物车 ♡", icon="♡"){
   const t=$("#toast");
@@ -625,7 +608,6 @@ function showToast(msg="已加入我的购物车 ♡", icon="♡"){
   toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
 }
 
-/* ================= 启动 ================= */
 renderHome();
 </script>
 </body>
