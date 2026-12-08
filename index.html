@@ -429,8 +429,8 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
     <div class="brand">
       <div class="brand-avatar">🎀</div>
       <div>
-        <div class="brand-name">甜欣Club</div>
-        <div class="brand-sub">TianXin Club</div>
+        <div class="brand-name">豆沙了电竞</div>
+        <div class="brand-sub">DouShaLe Club</div>
       </div>
     </div>
     <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
@@ -464,7 +464,7 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
   <div class="drawer-foot">
     <div class="cart-total"><span>合计</span><span class="amt" id="cartTotal">0 件商品</span></div>
     <button class="btn-checkout" id="btnCheckout">复制点单清单</button>
-    <p class="cart-note">复制后，粘贴到对话框发给接待宝宝即可。</p>
+    <p class="cart-note">复制后，粘贴到对话框发给客服即可</p>
     <button class="cart-clear" id="cartClear">清空已选</button>
   </div>
 </aside>
@@ -474,13 +474,13 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
   <div class="modal">
     <h3>📜 下单须知 · 详细规则</h3>
     <ul>
-      <li>下单前请先联系接待宝宝，确认服务内容、时间与价格。</li>
+      <li>下单前请先联系客服，确认服务内容、时间与价格。</li>
       <li>点单成功后请耐心排队，进入房间后按要求完成语音自我介绍。</li>
       <li>支持三角洲行动、无畏契约等游戏开黑陪玩与陪伴。</li>
       <li>盲卡开出的音卡形象与音色以实际到单为准，不接受更换。</li>
       <li>交易全程保持友善沟通，禁止辱骂、骚扰与私下转账。</li>
       <li>如遇断线、掉线等问题，请第一时间联系客服协调补单。</li>
-      <li>最终解释权归甜欣Club俱乐部所有。</li>
+      <li>最终解释权归豆沙了电竞所有。</li>
     </ul>
     <button class="modal-close" id="modalClose">我知道啦</button>
   </div>
@@ -494,16 +494,6 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
 
 <script>
 /* ================= 数据 ================= */
-const CARDS = [
-  {id:"c1", name:"东",   tag:"青年音", cat:"三角洲",   desc:"擅长：嚎叫畅通 全位置", hue:205},
-  {id:"c2", name:"糯糯", tag:"少女音", cat:"三角洲",   desc:"擅长：软萌陪聊 氛围感", hue:335},
-  {id:"c3", name:"屿",   tag:"青年音", cat:"无畏契约", desc:"擅长：枪法指挥 报点",   hue:262},
-  {id:"c4", name:"桃桃", tag:"少女音", cat:"无畏契约", desc:"擅长：甜妹开黑 安抚",   hue:350},
-  {id:"c5", name:"澈",   tag:"青年音", cat:"三角洲",   desc:"擅长：战术分析 指挥",   hue:215},
-  {id:"c6", name:"布丁", tag:"少女音", cat:"无畏契约", desc:"擅长：撒娇营业 互动",   hue:45},
-  {id:"c7", name:"凛",   tag:"青年音", cat:"三角洲",   desc:"擅长：沉稳排障 护航",   hue:180},
-];
-
 const PRODUCTS = [
   {id:"p1", name:"甜欣体验单",   cat:"三角洲",   price:"58R起",  desc:"新手陪玩体验，含一局语音开黑。", hue:330},
   {id:"p2", name:"甜欣趣味单合集", cat:"三角洲",   price:"29.9R起", desc:"趣味互动小套餐，氛围拉满。",   hue:350},
@@ -513,11 +503,6 @@ const PRODUCTS = [
   {id:"p6", name:"云朵守护单",   cat:"无畏契约", price:"49R起",  desc:"护航陪玩，安心上分。",       hue:180},
 ];
 
-const REVIEWS = [
-  {name:"甜欣俱乐部（pc端）", avatar:"🐰", stars:5, text:"谢谢宝宝！做的超可爱，氛围特别好。"},
-  {name:"NIFU电竞｜小薛",      avatar:"🎮", stars:5, text:"好萌啊，做这种 ds 真的很有小樱那味儿。"},
-  {name:"懒懒代发代招代宣",    avatar:"💌", stars:5, text:"接待很耐心，点单流程清晰，会再回购。"},
-];
 
 /* ================= 状态 ================= */
 const state = {
@@ -566,7 +551,7 @@ function renderHome(){
   <section class="section">
     <div class="eyebrow">PICK YOUR LITTLE MATCH</div>
     <h2 class="section-title">小樱推荐</h2>
-    <p class="section-sub">人气音卡与点单套餐，宝宝们可以直接加入购物车～</p>
+    <p class="section-sub">宝宝们可以直接加入购物车～</p>
     <div class="product-grid">
       ${PRODUCTS.slice(0,3).map(p=>productCard(p)).join("")}
     </div>
@@ -598,46 +583,7 @@ function filteredCards(){
   });
 }
 
-function renderGallery(){
-  const list = filteredCards();
-  main.innerHTML = `
-  <section class="section">
-    <div class="eyebrow">A LITTLE HELLO, JUST FOR YOU</div>
-    <h2 class="section-title">挑选与你契合的库洛牌吧</h2>
-    <p class="section-sub">听一声温柔的自我介绍，找到和你同频的陪伴。</p>
 
-    <div class="filter-bar">
-      <div class="chips">
-        <button class="chip ${state.cat==='全部'?'active':''}" data-cat="全部">全部</button>
-        <button class="chip ${state.cat==='三角洲'?'active':''}" data-cat="三角洲">三角洲</button>
-        <button class="chip ${state.cat==='无畏契约'?'active':''}" data-cat="无畏契约">无畏契约</button>
-      </div>
-      <div class="search-box">
-        <span class="ico">🔍</span>
-        <input id="searchInput" type="text" placeholder="搜索昵称或音色" value="${state.query}">
-      </div>
-      <span class="filter-meta">已展示 ${list.length}/7 张盲卡</span>
-      <div class="layout-toggle">
-        <button class="${state.layout==='grid'?'active':''}" data-layout="grid">网格阵列</button>
-        <button class="${state.layout==='fan'?'active':''}" data-layout="fan">翼状阵列</button>
-      </div>
-    </div>
-
-    <div class="card-grid" id="cardGrid" style="display:${state.layout==='fan'?'none':'grid'}">
-      ${list.map(c=>sakuraCard(c)).join("") || `<p class="cart-empty">暂时没有匹配的音卡哦～</p>`}
-    </div>
-
-    <div class="fan-wrap ${state.layout==='fan'?'show':''}" id="fanWrap"></div>
-    <div class="fan-pager" id="fanPager" style="display:${state.layout==='fan'?'flex':'none'}">
-      <button id="fanPrev">‹</button>
-      <span class="count" id="fanCount">1 / ${list.length||1}</span>
-      <button id="fanNext">›</button>
-    </div>
-  </section>`;
-
-  if(state.layout==='fan') renderFan(list);
-  bindGalleryEvents(list);
-}
 
 function sakuraCard(c){
   return `
@@ -723,25 +669,7 @@ function renderGifts(){
   </section>`;
 }
 
-/* ================= 视图：好评展示 ================= */
-function renderReviews(){
-  main.innerHTML = `
-  <section class="section">
-    <div class="eyebrow">LOVE NOTES</div>
-    <h2 class="section-title">好评展示</h2>
-    <p class="section-sub">来自俱乐部宝宝们的真实反馈 ♡</p>
-    <div class="review-grid">
-      ${REVIEWS.map(r=>`
-        <div class="review-card">
-          <div class="review-head">
-            <div class="review-avatar">${r.avatar}</div>
-            <div><div class="review-name">${r.name}</div><div class="stars">${"★".repeat(r.stars)}</div></div>
-          </div>
-          <p class="review-text">${r.text}</p>
-        </div>`).join("")}
-    </div>
-  </section>`;
-}
+
 
 /* ================= 视图：下单须知 ================= */
 function renderNotice(){
