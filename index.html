@@ -84,7 +84,6 @@ header.site{
   背景上那层浅粉色是半透明遮罩，想完全露出原图可删掉第一行 linear-gradient(...)。
   */
   background:
-    linear-gradient(rgba(255,240,244,.30),rgba(255,240,244,.30)),
     url("images/touxiang.png") center / cover no-repeat;
   border:2px solid #fff;box-shadow:var(--shadow);
   padding:46px 30px 38px;text-align:center;
@@ -95,21 +94,7 @@ header.site{
   border:3px solid #fff;box-shadow:0 10px 24px rgba(236,115,157,.28);
   display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;
 }
-/* 如果你的背景图里已经带了标题文字，可把下面 .hero-title / .hero-pills 整段隐藏 */
-.hero-title{
-  font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:800;
-  font-size:clamp(34px,5.4vw,56px);letter-spacing:2px;line-height:1.15;
-  color:#fff;
-  text-shadow:0 2px 0 var(--pink-400),0 4px 12px rgba(236,115,157,.35);
-  -webkit-text-stroke:2px #f79fbd;
-}
-.hero-title .en{display:block;font-size:.34em;letter-spacing:6px;color:var(--pink-500);-webkit-text-stroke:0}
-.hero-pills{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:20px}
-.pill{
-  padding:9px 20px;border-radius:999px;font-size:13.5px;font-weight:600;
-  background:rgba(255,255,255,.85);border:1.5px solid var(--pink-300);color:var(--pink-500);
-  box-shadow:0 4px 10px rgba(236,115,157,.16);
-}
+
 
 /* ============ 服务图片按钮（图二） ============ */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
@@ -378,7 +363,7 @@ const SERVICES = [
   {
     id:"s3",
     name:"下单须知", sub:"查看详细点单规则",
-    /* 【替换位②-4】卡片小图 */ img:"iamges/banbanquanyi.png",
+    /* 【替换位②-4】卡片小图 */ img:"images/banbanquanyi.png",
     /* 【替换位③-4】详情大图 */   detailImg:"assets/service-4-detail.png",
     title:"标准权益", sub:"STANDARD BENEFITS",
     boxes:[
