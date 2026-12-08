@@ -223,35 +223,7 @@ header.site{
   color:var(--star-deep);font-size:18px;
 }
 
-/* 翼状阵列（扇形） */
-.fan-wrap{position:relative;margin:40px auto 10px;max-width:860px;height:480px;display:none;align-items:center;justify-content:center}
-.fan-wrap.show{display:flex}
-.fan-card{
-  position:absolute;width:210px;background:var(--cream);border:1.5px solid var(--line);
-  border-radius:26px;padding:16px 14px 18px;box-shadow:0 10px 26px rgba(236,115,157,.16);
-  transition:transform .35s,opacity .35s,left .35s,top .35s;
-}
-.fan-card .card-frame{margin-top:8px}
-.fan-card .card-photo{height:210px}
-.fan-pager{display:flex;align-items:center;justify-content:center;gap:18px;margin-top:18px}
-.fan-pager button{
-  width:38px;height:38px;border-radius:50%;background:#fff;border:1.5px solid var(--line);
-  display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--pink-500);
-  box-shadow:0 4px 10px rgba(236,115,157,.16);transition:all .2s;
-}
-.fan-pager button:hover{background:var(--pink-100)}
-.fan-pager .count{font-weight:700;color:var(--rose-700)}
-.audio-bar{
-  margin:12px 4px 0;display:flex;align-items:center;gap:10px;
-  background:var(--pink-50);border:1px solid var(--line);border-radius:999px;padding:8px 14px;
-}
-.audio-play{
-  width:28px;height:28px;border-radius:50%;background:var(--pink-400);color:#fff;
-  display:flex;align-items:center;justify-content:center;font-size:12px;flex:none;
-}
-.audio-track{flex:1;height:6px;background:var(--pink-200);border-radius:99px;overflow:hidden}
-.audio-fill{height:100%;width:0%;background:linear-gradient(90deg,var(--pink-300),var(--pink-500));border-radius:99px}
-.audio-time{font-size:11px;color:var(--rose-500);white-space:nowrap}
+
 
 /* ============ 礼物 / 商品卡片 ============ */
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
@@ -436,8 +408,7 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
     <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
     <nav class="nav-menu" id="navMenu">
       <button class="nav-item active" data-view="home">首页</button>
-      <button class="nav-item" data-view="gallery" data-cat="三角洲">三角洲价目表</button>
-      <button class="nav-item" data-view="gifts">礼物区</button>
+      <button class="nav-item" data-view="gifts">价格表</button>
     </nav>
   </div>
 </header>
@@ -532,8 +503,7 @@ function renderHome(){
       <span class="hero-spark s3">✧</span><span class="hero-spark s4">✦</span>
       <svg class="hero-wing left" viewBox="0 0 120 70" fill="none"><path d="M8 38 C28 12 66 8 112 20 C96 24 86 30 78 38 C88 36 98 38 106 42 C88 52 56 54 30 48 C18 45 10 42 8 38Z" fill="#fff" opacity=".95"/><path d="M24 38 C40 24 66 20 92 24 C80 28 72 34 66 40 C76 38 84 40 90 43 C74 49 50 49 32 44 C27 42 24 40 24 38Z" fill="#ffd9e6"/></svg>
       <svg class="hero-wing right" viewBox="0 0 120 70" fill="none"><path d="M8 38 C28 12 66 8 112 20 C96 24 86 30 78 38 C88 36 98 38 106 42 C88 52 56 54 30 48 C18 45 10 42 8 38Z" fill="#fff" opacity=".95"/><path d="M24 38 C40 24 66 20 92 24 C80 28 72 34 66 40 C76 38 84 40 90 43 C74 49 50 49 32 44 C27 42 24 40 24 38Z" fill="#ffd9e6"/></svg>
-      <div class="hero-mascot">👧</div>
-      <div class="hero-title">豆沙了电竞<span class="en">TIANXIN CLUB</span></div>
+      <div class="hero-title">豆沙了电竞<span class="en">DouShaLe CLUB</span></div>
       <div class="hero-pills">
         <span class="pill">hook：39372525</span>
         <span class="pill">开心点，和我一起玩吧～</span>
@@ -543,7 +513,6 @@ function renderHome(){
     <div class="services">
       <div class="service-card"><div class="service-icon">💬</div><div><div class="service-name">联系客服</div><div class="service-sub">24 小时在线接待</div></div></div>
       <div class="service-card"><div class="service-icon">📋</div><div><div class="service-name">KOKO 下单</div><div class="service-sub">点单流程清晰透明</div></div></div>
-      <div class="service-card"><div class="service-icon">🛡️</div><div><div class="service-name">接机报备</div><div class="service-sub">组队开局安心护航</div></div></div>
       <button class="service-card" data-view="notice"><div class="service-icon">📜</div><div><div class="service-name">下单须知</div><div class="service-sub">查看详细点单规则</div></div></button>
     </div>
   </section>
@@ -574,14 +543,6 @@ function productCard(p){
   </div>`;
 }
 
-/* ================= 视图：音卡展示（画廊） ================= */
-function filteredCards(){
-  return CARDS.filter(c=>{
-    const okCat = state.cat==="全部" || c.cat===state.cat;
-    const okQ = !state.query || c.name.includes(state.query) || c.tag.includes(state.query);
-    return okCat && okQ;
-  });
-}
 
 
 
