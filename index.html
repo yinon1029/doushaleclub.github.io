@@ -18,8 +18,6 @@
   --rose-700:#7a5a66;
   --rose-500:#a98f9a;
   --cream:#fffdfd;
-  --star:#f9d976;
-  --star-deep:#f3c64e;
   --line:#f3c9d6;
   --shadow:0 10px 30px rgba(236,115,157,.18);
   --radius:22px;
@@ -40,7 +38,6 @@ body{
   min-height:100vh;
 }
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
-input{font-family:inherit}
 img{max-width:100%}
 .container{max-width:1180px;margin:0 auto;padding:0 22px}
 
@@ -73,50 +70,32 @@ header.site{
 }
 .nav-toggle{display:none;font-size:24px;color:var(--pink-500)}
 
-/* ============ 通用区块标题 ============ */
-.section{padding:38px 0 10px}
-.eyebrow{
-  text-align:center;font-size:12px;letter-spacing:4px;color:var(--rose-500);
-  font-weight:600;text-transform:uppercase;margin-bottom:10px;
-}
-.section-title{
-  text-align:center;font-size:30px;font-weight:900;letter-spacing:1px;color:var(--rose-900);
-}
-.section-sub{
-  text-align:center;margin-top:10px;color:var(--rose-500);font-size:14px;
-}
-
 /* ============ 首页：问候 + 横幅 ============ */
+.section{padding:38px 0 10px}
 .greeting{padding:30px 0 8px;font-size:16px;color:var(--rose-700);letter-spacing:.5px}
 .greeting .heart{color:var(--pink-500)}
 
 .hero{
   position:relative;margin-top:18px;border-radius:28px;overflow:hidden;
+  /*
+  ★★★ 【替换位①】首页横幅背景图 ★★★
+  把你自己做好的背景图命名为 hero-bg.png，放到本文件同目录的 assets 文件夹里；
+  或者直接改下面 url("...") 里的图片路径即可。
+  背景上那层浅粉色是半透明遮罩，想完全露出原图可删掉第一行 linear-gradient(...)。
+  */
   background:
-    radial-gradient(circle at 20% 30%, rgba(255,255,255,.55) 0 80px, transparent 81px),
-    linear-gradient(135deg,#ffe1ec 0%,#ffd3e2 38%,#ffe9ef 70%,#ffdce7 100%);
+    linear-gradient(rgba(255,240,244,.30),rgba(255,240,244,.30)),
+    url("assets/hero-bg.png") center / cover no-repeat;
   border:2px solid #fff;box-shadow:var(--shadow);
   padding:46px 30px 38px;text-align:center;
 }
-.hero-spark{position:absolute;font-size:18px;opacity:.8}
-.hero-spark.s1{top:26px;left:8%}
-.hero-spark.s2{top:46px;right:10%}
-.hero-spark.s3{bottom:30px;left:14%}
-.hero-spark.s4{bottom:40px;right:16%}
-.hero-wing{position:absolute;top:50%;transform:translateY(-50%);width:120px;opacity:.9}
-.hero-wing.left{left:6%}
-.hero-wing.right{right:6%;transform:translateY(-50%) scaleX(-1)}
 .hero-mascot{
   width:118px;height:118px;margin:0 auto 12px;border-radius:50%;
   background:linear-gradient(135deg,#fff,#ffe3ec);
   border:3px solid #fff;box-shadow:0 10px 24px rgba(236,115,157,.28);
   display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;
 }
-.hero-mascot::after{
-  content:"";position:absolute;top:10px;right:14px;width:22px;height:16px;
-  background:var(--pink-400);border-radius:4px;transform:rotate(20deg);
-  box-shadow:-8px 2px 0 var(--pink-300);
-}
+/* 如果你的背景图里已经带了标题文字，可把下面 .hero-title / .hero-pills 整段隐藏 */
 .hero-title{
   font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:800;
   font-size:clamp(34px,5.4vw,56px);letter-spacing:2px;line-height:1.15;
@@ -132,100 +111,23 @@ header.site{
   box-shadow:0 4px 10px rgba(236,115,157,.16);
 }
 
-/* 服务卡片 */
+/* ============ 服务图片按钮（图二） ============ */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .service-card{
   background:var(--cream);border:1.5px solid var(--line);border-radius:var(--radius);
   padding:24px 20px;display:flex;align-items:center;gap:16px;
   box-shadow:0 6px 18px rgba(236,115,157,.1);transition:transform .22s,box-shadow .22s;
+  text-align:left;width:100%;
 }
 .service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
-.service-icon{
-  width:54px;height:54px;border-radius:18px;flex:none;
+.service-img{
+  width:54px;height:54px;border-radius:18px;flex:none;object-fit:cover;
   background:linear-gradient(135deg,#ffe6ee,#ffd3e0);
-  display:flex;align-items:center;justify-content:center;font-size:26px;
 }
 .service-name{font-weight:700;font-size:16px}
 .service-sub{font-size:13px;color:var(--rose-500);margin-top:3px}
 
-/* ============ 筛选工具条 ============ */
-.filter-bar{
-  margin:26px auto 0;background:var(--cream);border:1.5px solid var(--line);
-  border-radius:20px;padding:14px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;
-  box-shadow:0 6px 18px rgba(236,115,157,.1);
-}
-.chips{display:flex;gap:8px}
-.chip{
-  padding:8px 18px;border-radius:999px;font-size:13.5px;font-weight:600;
-  background:var(--pink-100);color:var(--rose-700);border:1.5px solid transparent;transition:all .2s;
-}
-.chip.active{background:linear-gradient(135deg,#f7b9cf,#f28cb0);color:#fff;border-color:transparent;box-shadow:0 4px 12px rgba(236,115,157,.28)}
-.search-box{
-  flex:1;min-width:180px;display:flex;align-items:center;gap:8px;
-  background:var(--pink-50);border:1.5px solid var(--line);border-radius:999px;padding:0 16px;
-}
-.search-box input{flex:1;border:none;background:none;outline:none;padding:9px 0;font-size:13.5px;color:var(--rose-900)}
-.search-box .ico{color:var(--rose-500)}
-.filter-meta{font-size:12.5px;color:var(--rose-500);white-space:nowrap}
-.layout-toggle{display:flex;gap:6px;background:var(--pink-100);border-radius:999px;padding:4px}
-.layout-toggle button{padding:7px 14px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--rose-700)}
-.layout-toggle button.active{background:#fff;color:var(--pink-500);box-shadow:0 3px 8px rgba(236,115,157,.2)}
-
-/* ============ 小樱卡牌 ============ */
-.card-grid{
-  display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:30px;
-}
-.sakura-card{
-  position:relative;background:var(--cream);border:1.5px solid var(--line);
-  border-radius:26px;padding:18px 16px 20px;box-shadow:0 8px 22px rgba(236,115,157,.12);
-  transition:transform .22s,box-shadow .22s;
-}
-.sakura-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
-.card-top-star{
-  position:absolute;top:-16px;left:50%;transform:translateX(-50%);
-  width:96px;height:46px;background:var(--star);
-  clip-path:polygon(50% 0,62% 26%,92% 22%,72% 46%,84% 78%,50% 62%,16% 78%,28% 46%,8% 22%,38% 26%);
-  display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 10px rgba(243,198,78,.4);
-}
-.card-top-star span{font-family:"Baloo 2",cursive;font-weight:800;font-size:22px;color:#8a5a2a;margin-top:-6px}
-.card-frame{
-  position:relative;margin:10px 4px 0;border:2px solid var(--pink-300);border-radius:24px;
-  background:#fff;overflow:hidden;
-  /* 猫耳上沿 */
-  clip-path:polygon(0 18%,10% 6%,18% 16%,28% 4%,38% 16%,50% 6%,62% 16%,72% 4%,82% 16%,90% 6%,100% 18%,100% 100%,0 100%);
-}
-.card-photo{
-  height:250px;display:flex;align-items:center;justify-content:center;font-size:54px;
-}
-.card-tag{
-  position:absolute;top:20px;right:12px;padding:4px 12px;border-radius:999px;
-  background:rgba(255,255,255,.92);border:1px solid var(--line);
-  font-size:11.5px;font-weight:600;color:var(--rose-700);
-}
-.charm{position:absolute;top:44%;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
-.charm.sun{left:-6px;color:var(--star-deep)}
-.charm.moon{right:-6px;color:var(--star-deep)}
-.card-banner{
-  position:relative;margin:16px 6px 0;background:var(--star);border-radius:14px;
-  padding:10px 12px;text-align:center;box-shadow:0 4px 10px rgba(243,198,78,.35);
-}
-.card-banner::before,.card-banner::after{
-  content:"";position:absolute;bottom:-4px;width:18px;height:18px;background:var(--star-deep);
-  clip-path:polygon(0 0,100% 0,100% 100%,50% 70%,0 100%);
-}
-.card-banner::before{left:8px;transform:scaleX(-1)}
-.card-banner::after{right:8px}
-.card-banner .cname{font-weight:800;font-size:15.5px;color:#7a4e1c;letter-spacing:1px}
-.card-banner .cdesc{font-size:11.5px;color:#8a6a3a;margin-top:2px}
-.card-star{
-  position:absolute;bottom:64px;left:50%;transform:translateX(-50%);
-  color:var(--star-deep);font-size:18px;
-}
-
-
-
-/* ============ 礼物 / 商品卡片 ============ */
+/* ============ 套餐卡片（图五） ============ */
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
 .product-card{
   background:var(--cream);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;
@@ -233,11 +135,12 @@ header.site{
 }
 .product-card:hover{transform:translateY(-5px);box-shadow:var(--shadow)}
 .product-cover{
-  height:150px;display:flex;align-items:center;justify-content:center;font-size:46px;
-  position:relative;
+  height:170px;position:relative;overflow:hidden;cursor:pointer;
 }
+.product-cover img{width:100%;height:100%;object-fit:cover;display:block}
 .product-cover::after{
   content:"";position:absolute;inset:14px;border:1.5px dashed rgba(242,140,176,.5);border-radius:18px;
+  pointer-events:none;
 }
 .product-body{padding:16px 18px 18px}
 .product-cat{font-size:11.5px;color:var(--rose-500)}
@@ -252,49 +155,41 @@ header.site{
 }
 .btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(236,115,157,.38)}
 
-/* ============ 好评 ============ */
-.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
-.review-card{
-  background:var(--cream);border:1.5px solid var(--line);border-radius:22px;padding:22px;
-  box-shadow:0 6px 18px rgba(236,115,157,.1);
+/* ============ 详情弹窗（图三样式） ============ */
+.detail-overlay{
+  position:fixed;inset:0;background:rgba(90,68,80,.35);z-index:80;
+  display:none;align-items:center;justify-content:center;padding:22px;
 }
-.review-head{display:flex;align-items:center;gap:12px}
-.review-avatar{
-  width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,#ffe3ec,#ffd0df);
-  display:flex;align-items:center;justify-content:center;font-size:22px;
+.detail-overlay.show{display:flex}
+.detail-modal{
+  background:var(--cream);border-radius:26px;max-width:620px;width:100%;
+  max-height:86vh;overflow-y:auto;padding:28px 26px;box-shadow:0 20px 50px rgba(90,68,80,.3);
 }
-.review-name{font-weight:700;font-size:14.5px}
-.stars{color:var(--star-deep);font-size:13px;letter-spacing:2px;margin-top:2px}
-.review-text{margin-top:12px;font-size:13.5px;color:var(--rose-700);line-height:1.7}
-
-/* ============ 下单须知 ============ */
-.notice-wrap{max-width:880px;margin:26px auto 0;background:var(--cream);border:1.5px solid var(--line);border-radius:28px;padding:30px 28px;box-shadow:0 8px 24px rgba(236,115,157,.12)}
 .notice-poster{
   position:relative;border-radius:22px;overflow:hidden;
   background:linear-gradient(160deg,#fff3f7,#ffe6ee 60%,#fff0f4);
   border:2px solid #fff;padding:26px 24px;
 }
-.poster-corner{position:absolute;font-size:22px;opacity:.8}
-.poster-corner.tl{top:12px;left:14px}
-.poster-corner.tr{top:12px;right:14px}
+.detail-img{
+  width:100%;height:180px;object-fit:cover;border-radius:16px;display:block;margin-bottom:18px;
+  background:linear-gradient(135deg,#ffe6ee,#ffd3e0);
+}
 .poster-title{
   text-align:center;font-family:"Baloo 2","Noto Sans SC",sans-serif;font-weight:800;
-  font-size:30px;color:var(--pink-500);letter-spacing:2px;
-  text-shadow:0 2px 0 #fff;
+  font-size:30px;color:var(--pink-500);letter-spacing:2px;text-shadow:0 2px 0 #fff;
 }
 .poster-sub{text-align:center;font-size:12px;color:var(--rose-500);letter-spacing:3px;margin:6px 0 18px}
 .poster-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .poster-box{background:rgba(255,255,255,.75);border:1px solid var(--line);border-radius:16px;padding:16px}
 .poster-box h4{font-size:14px;color:var(--pink-500);margin-bottom:8px}
 .poster-box p{font-size:12.5px;color:var(--rose-700);line-height:1.8}
-.notice-body{margin-top:24px}
-.notice-body h3{font-size:17px;font-weight:800;margin-bottom:8px}
-.notice-body p{font-size:13.5px;color:var(--rose-700);line-height:1.8}
-.btn-detail{
+
+/* 底部按钮：原为「查看详情」，现改为「返回首页」 */
+.btn-back{
   display:block;width:100%;margin-top:22px;padding:15px;border-radius:18px;font-size:15px;font-weight:700;
   color:#fff;background:linear-gradient(135deg,#f7b9cf,#f28cb0);box-shadow:0 6px 16px rgba(236,115,157,.28);
 }
-.btn-detail:hover{filter:brightness(1.04)}
+.btn-back:hover{filter:brightness(1.04)}
 
 /* ============ 悬浮购物车 ============ */
 .cart-fab{
@@ -312,7 +207,6 @@ header.site{
 }
 .cart-fab .fab-label{font-size:12px;font-weight:600;color:var(--rose-700);background:rgba(255,255,255,.85);padding:3px 10px;border-radius:999px;border:1px solid var(--line)}
 
-/* 抽屉 */
 .cart-overlay{position:fixed;inset:0;background:rgba(90,68,80,.32);z-index:70;opacity:0;pointer-events:none;transition:opacity .25s}
 .cart-overlay.show{opacity:1;pointer-events:auto}
 .cart-drawer{
@@ -347,15 +241,6 @@ header.site{
 .cart-note{font-size:11.5px;color:var(--rose-500);text-align:center;margin-top:12px;line-height:1.7}
 .cart-clear{display:block;margin:10px auto 0;font-size:12px;color:var(--rose-500);text-decoration:underline}
 
-/* ============ 弹层（须知详情） ============ */
-.modal-overlay{position:fixed;inset:0;background:rgba(90,68,80,.35);z-index:80;display:none;align-items:center;justify-content:center;padding:22px}
-.modal-overlay.show{display:flex}
-.modal{background:var(--cream);border-radius:26px;max-width:560px;width:100%;max-height:82vh;overflow-y:auto;padding:28px 26px;box-shadow:0 20px 50px rgba(90,68,80,.3)}
-.modal h3{font-size:18px;font-weight:800;margin-bottom:14px;color:var(--pink-500)}
-.modal ul{padding-left:18px}
-.modal li{font-size:13.5px;color:var(--rose-700);line-height:1.9;margin-bottom:8px}
-.modal-close{margin-top:18px;width:100%;padding:13px;border-radius:16px;background:var(--pink-100);font-weight:700;color:var(--rose-700)}
-
 /* ============ Toast ============ */
 .toast{
   position:fixed;bottom:36px;left:50%;transform:translateX(-50%) translateY(20px);z-index:90;
@@ -368,13 +253,11 @@ header.site{
 
 /* ============ 页脚 ============ */
 footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-size:12.5px}
-footer.site .mini{margin-top:8px;letter-spacing:1px}
 
 /* ============ 响应式 ============ */
 @media (max-width:960px){
-  .card-grid,.product-grid,.review-grid{grid-template-columns:repeat(2,1fr)}
+  .product-grid{grid-template-columns:repeat(2,1fr)}
   .services{grid-template-columns:1fr}
-  .hero-wing{width:70px}
 }
 @media (max-width:720px){
   .nav-menu{
@@ -384,12 +267,8 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
   }
   .nav-menu.open{display:flex}
   .nav-toggle{display:block}
-  .card-grid,.product-grid,.review-grid{grid-template-columns:1fr}
+  .product-grid{grid-template-columns:1fr}
   .poster-cols{grid-template-columns:1fr}
-  .section-title{font-size:24px}
-  .fan-wrap{height:430px}
-  .fan-card{width:170px}
-  .fan-card .card-photo{height:170px}
 }
 </style>
 </head>
@@ -408,7 +287,6 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
     <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
     <nav class="nav-menu" id="navMenu">
       <button class="nav-item active" data-view="home">首页</button>
-      <button class="nav-item" data-view="gifts">价格表</button>
     </nav>
   </div>
 </header>
@@ -440,20 +318,18 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
   </div>
 </aside>
 
-<!-- ============ 须知详情弹层 ============ -->
-<div class="modal-overlay" id="modalOverlay">
-  <div class="modal">
-    <h3>📜 下单须知 · 详细规则</h3>
-    <ul>
-      <li>下单前请先联系客服，确认服务内容、时间与价格。</li>
-      <li>点单成功后请耐心排队，进入房间后按要求完成语音自我介绍。</li>
-      <li>支持三角洲行动、无畏契约等游戏开黑陪玩与陪伴。</li>
-      <li>盲卡开出的音卡形象与音色以实际到单为准，不接受更换。</li>
-      <li>交易全程保持友善沟通，禁止辱骂、骚扰与私下转账。</li>
-      <li>如遇断线、掉线等问题，请第一时间联系客服协调补单。</li>
-      <li>最终解释权归豆沙了电竞所有。</li>
-    </ul>
-    <button class="modal-close" id="modalClose">我知道啦</button>
+<!-- ============ 详情弹窗（图三样式） ============ -->
+<div class="detail-overlay" id="detailOverlay">
+  <div class="detail-modal">
+    <div class="notice-poster">
+      <!-- ★★★ 【替换位③】详情弹窗大图：图片在下方 JS 数据里按条目填写路径 ★★★ -->
+      <img class="detail-img" id="detailImg" src="" alt="详情图">
+      <div class="poster-title" id="detailTitle"></div>
+      <div class="poster-sub" id="detailSub"></div>
+      <div class="poster-cols" id="detailBoxes"></div>
+    </div>
+    <!-- 原为「查看详情」按钮，现改为「返回首页」，点击关闭弹窗并回到首页 -->
+    <button class="btn-back" id="btnBackHome">返回首页</button>
   </div>
 </div>
 
@@ -464,45 +340,155 @@ footer.site .mini{margin-top:8px;letter-spacing:1px}
 </footer>
 
 <script>
-/* ================= 数据 ================= */
-const PRODUCTS = [
-  {id:"p1", name:"甜欣体验单",   cat:"三角洲",   price:"58R起",  desc:"新手陪玩体验，含一局语音开黑。", hue:330},
-  {id:"p2", name:"甜欣趣味单合集", cat:"三角洲",   price:"29.9R起", desc:"趣味互动小套餐，氛围拉满。",   hue:350},
-  {id:"p3", name:"甜欣招募令",   cat:"三角洲",   price:"加入我们吧", desc:"招新陪玩与接待宝宝，速来。", hue:45},
-  {id:"p4", name:"小樱专属礼包", cat:"无畏契约", price:"66R起",  desc:"开黑礼包 + 专属名片装饰。", hue:262},
-  {id:"p5", name:"兔兔陪伴单",   cat:"无畏契约", price:"39R起",  desc:"温柔陪伴一局，聊天开黑均可。", hue:205},
-  {id:"p6", name:"云朵守护单",   cat:"无畏契约", price:"49R起",  desc:"护航陪玩，安心上分。",       hue:180},
+/* ================= 数据 =================
+   ★★★ 图片替换说明（所有自有图片都在下面两张表里改路径）★★★
+   · 把做好的图片放进本文件同目录的 assets 文件夹，然后把对应 img 字段改成文件名即可；
+   · 不想分「卡片小图」和「详情大图」时，两张图可以填同一个路径；
+   · 每条详情里的 boxes 就是图三那 2×2 个文字框，h4 是标题、p 是正文，可随意改。
+*/
+
+/* —— 图二：服务图片按钮 —— */
+const SERVICES = [
+  {
+    id:"s1",
+    name:"联系客服", sub:"24 小时在线接待",
+    /* 【替换位②-1】卡片小图 */ img:"assets/service-1.png",
+    /* 【替换位③-1】详情大图 */   detailImg:"assets/service-1-detail.png",
+    title:"联系客服", sub:"CONTACT SUPPORT",
+    boxes:[
+      {h:"📌 服务说明", t:"工作时间内 24 小时在线接待，有任何问题都可以先找客服确认。"},
+      {h:"💬 沟通方式", t:"下单前先联系接待宝宝，确认服务内容、时间与价格后再点单。"},
+      {h:"⏳ 排队规则", t:"按点单顺序依次进房，超时未回复将顺延；断线掉线请第一时间联系客服。"},
+      {h:"💗 注意事项", t:"全程友善沟通，禁止辱骂骚扰与私下转账，最终解释权归本店所有。"}
+    ]
+  },
+  {
+    id:"s2",
+    name:"KOKO 下单", sub:"点单流程清晰透明",
+    /* 【替换位②-2】卡片小图 */ img:"assets/service-2.png",
+    /* 【替换位③-2】详情大图 */   detailImg:"assets/service-2-detail.png",
+    title:"KOKO 下单", sub:"ORDER PROCESS",
+    boxes:[
+      {h:"📌 下单流程", t:"先选套餐 → 加入购物车 → 复制点单清单 → 发给接待宝宝完成下单。"},
+      {h:"🎮 可接项目", t:"三角洲行动、无畏契约等游戏开黑陪玩、温柔陪伴、语音互动与氛围营业。"},
+      {h:"⏳ 排队规则", t:"点单成功后耐心排队，进入房间后按要求完成语音自我介绍。"},
+      {h:"💗 注意事项", t:"盲卡开出形象以实际到单为准，不接受更换；如遇掉线请联系客服协调补单。"}
+    ]
+  },
+  {
+    id:"s3",
+    name:"接机报备", sub:"组队开局安心护航",
+    /* 【替换位②-3】卡片小图 */ img:"assets/service-3.png",
+    /* 【替换位③-3】详情大图 */   detailImg:"assets/service-3-detail.png",
+    title:"接机报备", sub:"TEAM PROTECTION",
+    boxes:[
+      {h:"📌 接机说明", t:"组队开局前先报备，接待宝宝会提前安排对应房间与人员。"},
+      {h:"🛡️ 安心护航", t:"陪玩与接待全程陪同，新手也可以放心上车，氛围轻松不压力。"},
+      {h:"⏳ 排队规则", t:"按报备顺序依次安排，高峰期可能需要稍等，感谢板板们的理解。"},
+      {h:"💗 注意事项", t:"请遵守房间规则，友善交流；恶意骚扰或私下转账将被终止服务。"}
+    ]
+  },
+  {
+    id:"s4",
+    name:"下单须知", sub:"查看详细点单规则",
+    /* 【替换位②-4】卡片小图 */ img:"assets/service-4.png",
+    /* 【替换位③-4】详情大图 */   detailImg:"assets/service-4-detail.png",
+    title:"标准权益", sub:"STANDARD BENEFITS",
+    boxes:[
+      {h:"📌 下单须知", t:"下单前先联系接待宝宝，确认服务内容、时间与价格；点单成功后耐心排队，按要求完成语音自我介绍。"},
+      {h:"🎮 可接项目", t:"三角洲行动、无畏契约等游戏开黑陪玩、温柔陪伴、语音互动与氛围营业。"},
+      {h:"⏳ 排队规则", t:"按点单顺序依次进房，超时未回复将顺延；断线掉线请第一时间联系客服协调补单。"},
+      {h:"💗 注意事项", t:"全程友善沟通，禁止辱骂骚扰与私下转账；盲卡开出形象以实际到单为准，不接受更换。"}
+    ]
+  }
 ];
 
+/* —— 图五：套餐卡片 —— */
+const PRODUCTS = [
+  {
+    id:"p1", name:"甜欣体验单", cat:"三角洲", price:"58R起", desc:"新手陪玩体验，含一局语音开黑。",
+    /* 【替换位④-1】卡片封面图 */ img:"assets/product-1.png",
+    /* 【替换位⑤-1】详情大图 */   detailImg:"assets/product-1-detail.png",
+    boxes:[
+      {h:"📌 套餐内容", t:"新手陪玩体验一局，含语音开黑，适合第一次来的板板。"},
+      {h:"🎮 对应游戏", t:"三角洲行动。"},
+      {h:"⏳ 使用说明", t:"下单后排队进房，开局前完成语音自我介绍即可。"},
+      {h:"💗 温馨提示", t:"如遇断线掉线，请第一时间联系客服协调补单。"}
+    ]
+  },
+  {
+    id:"p2", name:"甜欣趣味单合集", cat:"三角洲", price:"29.9R起", desc:"趣味互动小套餐，氛围拉满。",
+    /* 【替换位④-2】卡片封面图 */ img:"assets/product-2.png",
+    /* 【替换位⑤-2】详情大图 */   detailImg:"assets/product-2-detail.png",
+    boxes:[
+      {h:"📌 套餐内容", t:"趣味互动小套餐，聊天开黑均可，氛围轻松拉满。"},
+      {h:"🎮 对应游戏", t:"三角洲行动。"},
+      {h:"⏳ 使用说明", t:"加入购物车后复制清单发给接待宝宝，按顺序安排。"},
+      {h:"💗 温馨提示", t:"盲卡开出形象以实际到单为准，不接受更换。"}
+    ]
+  },
+  {
+    id:"p3", name:"甜欣招募令", cat:"三角洲", price:"加入我们吧", desc:"招新陪玩与接待宝宝，速来。",
+    /* 【替换位④-3】卡片封面图 */ img:"assets/product-3.png",
+    /* 【替换位⑤-3】详情大图 */   detailImg:"assets/product-3-detail.png",
+    boxes:[
+      {h:"📌 招募说明", t:"长期招新陪玩与接待宝宝，想加入的板板先联系客服咨询。"},
+      {h:"🎮 对接方向", t:"三角洲行动方向，语音互动与氛围营业。"},
+      {h:"⏳ 报名流程", t:"联系客服 → 沟通要求 → 安排试音 / 试岗。"},
+      {h:"💗 温馨提示", t:"具体待遇与要求以客服沟通为准。"}
+    ]
+  },
+  {
+    id:"p4", name:"小樱专属礼包", cat:"无畏契约", price:"66R起", desc:"开黑礼包 + 专属名片装饰。",
+    /* 【替换位④-4】卡片封面图 */ img:"assets/product-4.png",
+    /* 【替换位⑤-4】详情大图 */   detailImg:"assets/product-4-detail.png",
+    boxes:[
+      {h:"📌 套餐内容", t:"开黑礼包 + 专属名片装饰，陪玩一局无畏契约。"},
+      {h:"🎮 对应游戏", t:"无畏契约。"},
+      {h:"⏳ 使用说明", t:"下单后排队进房，礼包与装饰随单发放。"},
+      {h:"💗 温馨提示", t:"道具到账以实际到单为准。"}
+    ]
+  },
+  {
+    id:"p5", name:"兔兔陪伴单", cat:"无畏契约", price:"39R起", desc:"温柔陪伴一局，聊天开黑均可。",
+    /* 【替换位④-5】卡片封面图 */ img:"assets/product-5.png",
+    /* 【替换位⑤-5】详情大图 */   detailImg:"assets/product-5-detail.png",
+    boxes:[
+      {h:"📌 套餐内容", t:"温柔陪伴一局，聊天、开黑均可，节奏轻松不压力。"},
+      {h:"🎮 对应游戏", t:"无畏契约。"},
+      {h:"⏳ 使用说明", t:"加入购物车复制清单，发给接待宝宝安排进房。"},
+      {h:"💗 温馨提示", t:"如遇掉线请联系客服协调补单。"}
+    ]
+  },
+  {
+    id:"p6", name:"云朵守护单", cat:"无畏契约", price:"49R起", desc:"护航陪玩，安心上分。",
+    /* 【替换位④-6】卡片封面图 */ img:"assets/product-6.png",
+    /* 【替换位⑤-6】详情大图 */   detailImg:"assets/product-6-detail.png",
+    boxes:[
+      {h:"📌 套餐内容", t:"护航陪玩，安心上分，全程陪同对局。"},
+      {h:"🎮 对应游戏", t:"无畏契约。"},
+      {h:"⏳ 使用说明", t:"下单后排队进房，开局前完成语音自我介绍。"},
+      {h:"💗 温馨提示", t:"全程友善沟通，禁止私下转账。"}
+    ]
+  }
+];
 
 /* ================= 状态 ================= */
-const state = {
-  view:"home",
-  cat:"全部",
-  query:"",
-  layout:"grid",      // grid | fan
-  fanIndex:0,
-  cart:[],            // {id,name,cat,price,qty}
-};
+const state = { view:"home", cart:[] };
 
 /* ================= 工具 ================= */
 const $ = (s)=>document.querySelector(s);
 const main = $("#main");
-
-function photoBg(hue){
-  return `linear-gradient(150deg, hsl(${hue},72%,88%), hsl(${(hue+30)%360},66%,78%))`;
-}
 
 /* ================= 视图：首页 ================= */
 function renderHome(){
   main.innerHTML = `
   <section class="section">
     <p class="greeting">亲爱的宝宝 <span class="heart">♡</span> 欢迎来到豆沙了电竞，希望板板们在豆沙了电竞玩得开心～</p>
+
+    <!-- 【替换位①】横幅背景图：路径写在上方 .hero 的 CSS 里 -->
     <div class="hero">
-      <span class="hero-spark s1">✦</span><span class="hero-spark s2">✧</span>
-      <span class="hero-spark s3">✧</span><span class="hero-spark s4">✦</span>
-      <svg class="hero-wing left" viewBox="0 0 120 70" fill="none"><path d="M8 38 C28 12 66 8 112 20 C96 24 86 30 78 38 C88 36 98 38 106 42 C88 52 56 54 30 48 C18 45 10 42 8 38Z" fill="#fff" opacity=".95"/><path d="M24 38 C40 24 66 20 92 24 C80 28 72 34 66 40 C76 38 84 40 90 43 C74 49 50 49 32 44 C27 42 24 40 24 38Z" fill="#ffd9e6"/></svg>
-      <svg class="hero-wing right" viewBox="0 0 120 70" fill="none"><path d="M8 38 C28 12 66 8 112 20 C96 24 86 30 78 38 C88 36 98 38 106 42 C88 52 56 54 30 48 C18 45 10 42 8 38Z" fill="#fff" opacity=".95"/><path d="M24 38 C40 24 66 20 92 24 C80 28 72 34 66 40 C76 38 84 40 90 43 C74 49 50 49 32 44 C27 42 24 40 24 38Z" fill="#ffd9e6"/></svg>
+      <div class="hero-mascot">🎀</div>
       <div class="hero-title">豆沙了电竞<span class="en">DouShaLe CLUB</span></div>
       <div class="hero-pills">
         <span class="pill">hook：39372525</span>
@@ -510,19 +496,20 @@ function renderHome(){
       </div>
     </div>
 
+    <!-- 图二：服务图片按钮，点击打开图三样式详情弹窗 -->
     <div class="services">
-      <div class="service-card"><div class="service-icon">💬</div><div><div class="service-name">联系客服</div><div class="service-sub">24 小时在线接待</div></div></div>
-      <div class="service-card"><div class="service-icon">📋</div><div><div class="service-name">KOKO 下单</div><div class="service-sub">点单流程清晰透明</div></div></div>
-      <button class="service-card" data-view="notice"><div class="service-icon">📜</div><div><div class="service-name">下单须知</div><div class="service-sub">查看详细点单规则</div></div></button>
+      ${SERVICES.map(s=>`
+        <button class="service-card" data-detail="${s.id}" data-kind="service">
+          <img class="service-img" src="${s.img}" alt="${s.name}">
+          <div><div class="service-name">${s.name}</div><div class="service-sub">${s.sub}</div></div>
+        </button>`).join("")}
     </div>
   </section>
 
+  <!-- 图四的「小樱推荐」标题区已按要求整体删除；下方直接展示图五套餐卡片 -->
   <section class="section">
-    <div class="eyebrow">PICK YOUR LITTLE MATCH</div>
-    <h2 class="section-title">小樱推荐</h2>
-    <p class="section-sub">宝宝们可以直接加入购物车～</p>
     <div class="product-grid">
-      ${PRODUCTS.slice(0,3).map(p=>productCard(p)).join("")}
+      ${PRODUCTS.map(p=>productCard(p)).join("")}
     </div>
   </section>`;
 }
@@ -530,7 +517,9 @@ function renderHome(){
 function productCard(p){
   return `
   <div class="product-card">
-    <div class="product-cover" style="background:${photoBg(p.hue)}">🎀</div>
+    <div class="product-cover" data-detail="${p.id}" data-kind="product">
+      <img src="${p.img}" alt="${p.name}">
+    </div>
     <div class="product-body">
       <div class="product-cat">${p.cat}</div>
       <div class="product-name">${p.name}</div>
@@ -543,145 +532,27 @@ function productCard(p){
   </div>`;
 }
 
-
-
-
-function sakuraCard(c){
-  return `
-  <article class="sakura-card">
-    <div class="card-top-star"><span>欣</span></div>
-    <div class="card-frame">
-      <div class="card-photo" style="background:${photoBg(c.hue)}">🧸</div>
-      <span class="card-tag">${c.tag}</span>
-      <span class="charm sun">☀</span>
-      <span class="charm moon">☾</span>
-    </div>
-    <div class="card-star">★</div>
-    <div class="card-banner">
-      <div class="cname">${c.name}</div>
-      <div class="cdesc">${c.desc}</div>
-    </div>
-    <div style="margin-top:14px;text-align:center">
-      <button class="btn-add" data-add="${c.id}">加入购物车</button>
-    </div>
-  </article>`;
+/* ================= 详情弹窗 ================= */
+function openDetail(item){
+  $("#detailImg").src = item.detailImg || item.img;
+  $("#detailTitle").textContent = item.title || item.name;
+  $("#detailSub").textContent  = item.sub || item.cat || "";
+  $("#detailBoxes").innerHTML = item.boxes.map(b=>`
+    <div class="poster-box"><h4>${b.h}</h4><p>${b.t}</p></div>`).join("");
+  $("#detailOverlay").classList.add("show");
+}
+function closeDetail(){
+  $("#detailOverlay").classList.remove("show");
 }
 
-function renderFan(list){
-  const wrap = $("#fanWrap");
-  if(!list.length){wrap.innerHTML="";return;}
-  state.fanIndex = Math.min(state.fanIndex, list.length-1);
-  const center = state.fanIndex;
-  wrap.innerHTML = list.map((c,i)=>{
-    const offset = i-center;
-    const abs = Math.abs(offset);
-    const rot = offset*12;
-    const left = 50 + offset*16;
-    const top = 50 + abs*3;
-    const z = 100-abs;
-    const scale = abs===0?1:0.9;
-    const op = abs>2?0.35:1;
-    return `<div class="fan-card" style="left:${left}%;top:${top}%;transform:translate(-50%,-50%) rotate(${rot}deg) scale(${scale});z-index:${z};opacity:${op}">
-      <div class="card-top-star"><span>欣</span></div>
-      <div class="card-frame">
-        <div class="card-photo" style="background:${photoBg(c.hue)}">🧸</div>
-        <span class="card-tag">${c.tag}</span>
-        <span class="charm sun">☀</span>
-        <span class="charm moon">☾</span>
-      </div>
-      <div class="card-banner">
-        <div class="cname">${c.name}</div>
-        <div class="cdesc">${c.desc}</div>
-      </div>
-      <div class="audio-bar">
-        <button class="audio-play">▶</button>
-        <div class="audio-track"><div class="audio-fill" id="audioFill"></div></div>
-        <span class="audio-time">0:00 / 0:10</span>
-      </div>
-    </div>`;
-  }).join("");
-  $("#fanCount").textContent = `${center+1} / ${list.length}`;
-}
-
-function bindGalleryEvents(list){
-  const input = $("#searchInput");
-  if(input) input.addEventListener("input", e=>{ state.query=e.target.value; renderGallery(); });
-  document.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
-    state.cat=b.dataset.cat; renderGallery();
-  }));
-  document.querySelectorAll(".layout-toggle button").forEach(b=>b.addEventListener("click",()=>{
-    state.layout=b.dataset.layout; state.fanIndex=0; renderGallery();
-  }));
-  const prev=$("#fanPrev"),next=$("#fanNext");
-  if(prev) prev.addEventListener("click",()=>{state.fanIndex=(state.fanIndex-1+list.length)%list.length;renderFan(list);});
-  if(next) next.addEventListener("click",()=>{state.fanIndex=(state.fanIndex+1)%list.length;renderFan(list);});
-}
-
-/* ================= 视图：礼物区 ================= */
-function renderGifts(){
-  main.innerHTML = `
-  <section class="section">
-    <div class="eyebrow">GIFT ZONE</div>
-    <h2 class="section-title">礼物区 · 点单套餐</h2>
-    <p class="section-sub">所有套餐均可加入购物车，结算后复制清单发给接待宝宝。</p>
-    <div class="product-grid">
-      ${PRODUCTS.map(p=>productCard(p)).join("")}
-    </div>
-  </section>`;
-}
-
-
-
-/* ================= 视图：下单须知 ================= */
-function renderNotice(){
-  main.innerHTML = `
-  <section class="section">
-    <h2 class="section-title" style="text-align:left">下单须知 <span style="font-size:14px;color:var(--rose-500);letter-spacing:2px">BEFORE YOU ORDER</span></h2>
-    <div class="notice-wrap">
-      <div class="notice-poster">
-        <span class="poster-corner tl">🎀</span><span class="poster-corner tr">🪽</span>
-        <div class="poster-title">标准权益</div>
-        <div class="poster-sub">STANDARD BENEFITS</div>
-        <div class="poster-cols">
-          <div class="poster-box"><h4>📌 下单须知</h4><p>下单前先联系接待宝宝，确认服务内容、时间与价格；点单成功后耐心排队，按要求完成语音自我介绍。</p></div>
-          <div class="poster-box"><h4>🎮 可接项目</h4><p>三角洲行动、无畏契约等游戏开黑陪玩、温柔陪伴、语音互动与氛围营业。</p></div>
-          <div class="poster-box"><h4>⏳ 排队规则</h4><p>按点单顺序依次进房，超时未回复将顺延；断线掉线请第一时间联系客服协调补单。</p></div>
-          <div class="poster-box"><h4>💗 注意事项</h4><p>全程友善沟通，禁止辱骂骚扰与私下转账；盲卡开出形象以实际到单为准，不接受更换。</p></div>
-        </div>
-      </div>
-      <div class="notice-body">
-        <h3>下单须知</h3>
-        <p>下单前请先联系接待宝宝，确认服务内容、时间与价格。详细规则可点击下方按钮查看。</p>
-        <button class="btn-detail" id="btnDetail">查看详情</button>
-      </div>
-    </div>
-  </section>`;
-  $("#btnDetail").addEventListener("click",()=>$("#modalOverlay").classList.add("show"));
-}
-
-/* ================= 路由渲染 ================= */
-function render(){
-  document.querySelectorAll(".nav-item").forEach(b=>{
-    b.classList.toggle("active", b.dataset.view===state.view && (b.dataset.cat?b.dataset.cat===state.cat:true));
-  });
-  if(state.view==="home") renderHome();
-  else if(state.view==="gallery") renderGallery();
-  else if(state.view==="gifts") renderGifts();
-  else if(state.view==="reviews") renderReviews();
-  else if(state.view==="notice") renderNotice();
-}
-
-/* ================= 购物车逻辑 ================= */
-function findProduct(id){
-  return PRODUCTS.find(p=>p.id===id) || CARDS.find(c=>c.id===id);
-}
+/* ================= 购物车 ================= */
+function findProduct(id){ return PRODUCTS.find(p=>p.id===id); }
 function addToCart(id){
   const p = findProduct(id);
   if(!p) return;
-  const price = p.price || "—";
   const exist = state.cart.find(i=>i.id===id);
   if(exist) exist.qty++;
-  else state.cart.push({id:id,name:p.name,cat:p.cat,price:price,qty:1});
+  else state.cart.push({id:id,name:p.name,cat:p.cat,price:p.price,qty:1});
   updateCart();
   showToast();
 }
@@ -691,7 +562,7 @@ function updateCart(){
   $("#cartCount").textContent = count;
   $("#cartMeta").textContent = `已选 ${count} 件`;
   if(!state.cart.length){
-    body.innerHTML = `<p class="cart-empty">购物车还是空的，去挑一张库洛牌吧～</p>`;
+    body.innerHTML = `<p class="cart-empty">购物车还是空的，去挑一个套餐吧～</p>`;
     $("#cartTotal").textContent = "0 件商品";
     return;
   }
@@ -725,23 +596,33 @@ document.addEventListener("click", e=>{
   }
   const rm = e.target.closest("[data-remove]");
   if(rm){ state.cart = state.cart.filter(i=>i.id!==rm.dataset.remove); updateCart(); return; }
+  // 打开详情弹窗（服务按钮 / 套餐封面）
+  const detail = e.target.closest("[data-detail]");
+  if(detail){
+    const id = detail.dataset.detail;
+    const item = detail.dataset.kind==="service"
+      ? SERVICES.find(s=>s.id===id)
+      : PRODUCTS.find(p=>p.id===id);
+    if(item) openDetail(item);
+    return;
+  }
 });
 
-/* 站内 CTA 切换（下单须知等） */
-document.addEventListener("click", e=>{
-  const cta = e.target.closest('[data-view]');
-  if(!cta) return;
-  state.view = cta.dataset.view;
-  render();
+/* 返回首页：关闭弹窗并回到首页视图 */
+$("#btnBackHome").addEventListener("click", ()=>{
+  closeDetail();
+  state.view = "home";
+  renderHome();
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active", b.dataset.view==="home"));
 });
+$("#detailOverlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeDetail(); });
 
-/* 导航切换 */
+/* 导航 */
 document.querySelectorAll(".nav-item").forEach(b=>{
   b.addEventListener("click",()=>{
     state.view = b.dataset.view;
-    if(b.dataset.cat) state.cat = b.dataset.cat; else if(state.view==="gallery") state.cat="全部";
     $("#navMenu").classList.remove("open");
-    render();
+    renderHome();
   });
 });
 $("#navToggle").addEventListener("click",()=>$("#navMenu").classList.toggle("open"));
@@ -765,7 +646,7 @@ $("#cartClear").addEventListener("click",()=>{ state.cart=[]; updateCart(); });
 $("#btnCheckout").addEventListener("click",()=>{
   if(!state.cart.length){ showToast("购物车还是空的哦","💗"); return; }
   const lines = state.cart.map(i=>`· ${i.name}（${i.cat}）× ${i.qty}　${i.price}`);
-  const text = "【甜欣Club 点单清单】\n" + lines.join("\n");
+  const text = "【豆沙了电竞 点单清单】\n" + lines.join("\n");
   const done = ()=>showToast("清单已复制，快发给接待宝宝吧","✨");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(done);
@@ -774,10 +655,6 @@ $("#btnCheckout").addEventListener("click",()=>{
     document.execCommand("copy");ta.remove();done();
   }
 });
-
-/* 弹层 */
-$("#modalClose").addEventListener("click",()=>$("#modalOverlay").classList.remove("show"));
-$("#modalOverlay").addEventListener("click",e=>{ if(e.target===e.currentTarget) e.currentTarget.classList.remove("show"); });
 
 /* Toast */
 let toastTimer;
@@ -789,22 +666,8 @@ function showToast(msg="已加入我的购物车 ♡", icon="♡"){
   toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
 }
 
-/* 音频播放装饰 */
-document.addEventListener("click", e=>{
-  const play = e.target.closest(".audio-play");
-  if(!play) return;
-  const fill = play.parentElement.querySelector(".audio-fill");
-  if(!fill) return;
-  let w = parseFloat(fill.style.width)||0;
-  const iv = setInterval(()=>{
-    w += 2;
-    if(w>=100){w=0;clearInterval(iv);}
-    fill.style.width = w+"%";
-  },120);
-});
-
-/* 启动 */
-render();
+/* ================= 启动 ================= */
+renderHome();
 </script>
 </body>
 </html>
