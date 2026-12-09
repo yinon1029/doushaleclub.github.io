@@ -318,7 +318,7 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
       <div class="poster-sub" id="detailSub"></div>
       <div class="poster-cols" id="detailBoxes"></div>
     </div>
-    <button class="btn-back" id="btnBackHome">返回首页</button>
+    <button class="btn-back" id="btnBackHome">返回</button>
   </div>
 </div>
 
@@ -567,8 +567,7 @@ document.addEventListener("click", e=>{
 
 $("#btnBackHome").addEventListener("click", ()=>{
   closeDetail();
-  state.view = "home";
-  renderView();
+  
 });
 $("#detailOverlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeDetail(); });
 
