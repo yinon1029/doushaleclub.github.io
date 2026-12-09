@@ -87,8 +87,7 @@ header.site{
   display:flex;align-items:center;justify-content:center;font-size:56px;position:relative;
 }
 
-
-/* ============ 服务图片按钮（图二） ============ */
+/* ============ 服务图片按钮 ============ */
 .services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:26px}
 .service-card{
   background:var(--cream);border:1.5px solid var(--line);border-radius:var(--radius);
@@ -104,7 +103,7 @@ header.site{
 .service-name{font-weight:700;font-size:16px}
 .service-sub{font-size:13px;color:var(--rose-500);margin-top:3px}
 
-/* ============ 套餐卡片（图五） ============ */
+/* ============ 套餐卡片 ============ */
 .product-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:30px}
 .product-card{
   background:var(--cream);border:1.5px solid var(--line);border-radius:24px;overflow:hidden;
@@ -132,7 +131,7 @@ header.site{
 }
 .btn-add:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(236,115,157,.38)}
 
-/* ============ 详情弹窗（图三样式）【已改】 ============ */
+/* ============ 详情弹窗 ============ */
 .detail-overlay{
   position:fixed;inset:0;background:rgba(90,68,80,.35);z-index:80;
   display:none;align-items:center;justify-content:center;padding:22px;
@@ -175,7 +174,6 @@ header.site{
 .poster-box h4{font-size:14px;color:var(--pink-500);margin-bottom:8px}
 .poster-box p{font-size:12.5px;color:var(--rose-700);line-height:1.8}
 
-/* 底部按钮：原为「查看详情」，现改为「返回首页」 */
 .btn-back{
   display:block;width:100%;margin-top:22px;padding:15px;border-radius:18px;font-size:15px;font-weight:700;
   color:#fff;background:linear-gradient(135deg,#f7b9cf,#f28cb0);box-shadow:0 6px 16px rgba(236,115,157,.28);
@@ -277,6 +275,8 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
     <button class="nav-toggle" id="navToggle" aria-label="菜单">☰</button>
     <nav class="nav-menu" id="navMenu">
       <button class="nav-item active" data-view="home">首页</button>
+      <button class="nav-item" data-view="experience">体验单</button>
+      <button class="nav-item" data-view="guarantee">保底单</button>
     </nav>
   </div>
 </header>
@@ -308,7 +308,7 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
   </div>
 </aside>
 
-<!-- ============ 详情弹窗（图三样式） ============ -->
+<!-- ============ 详情弹窗 ============ -->
 <div class="detail-overlay" id="detailOverlay">
   <div class="detail-modal">
     <div class="notice-poster">
@@ -360,58 +360,50 @@ const PRODUCTS = [
     id:"p1", name:"机密体验单98R保1000W", cat:"三角洲pc端", price:"98R", desc:"机密体验单98R保1000W（每日一次）",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p2", name:"绝密体验单118R保1000W", cat:"三角洲pc端", price:"118R", desc:"绝密体验单118R保1000W（每日一次）",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p3", name:"机密体验单998R保10888W", cat:"三角洲pc端", price:"998R", desc:"机密体验单998R保10888W（每周一次）",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p4", name:"绝密体验单1288R保10888W", cat:"三角洲pc端", price:"1288R", desc:"绝密体验单1288R保10888W（每周一次）",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p5", name:"机密保底单108R保1000W", cat:"三角洲pc端", price:"108R", desc:"机密保底单108R保1000W",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p6", name:"机密保底单268R保2888W", cat:"三角洲pc端", price:"268R", desc:"机密保底单268R保2888W",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p7", name:"绝密保底单138R保1000W", cat:"三角洲pc端", price:"138R", desc:"绝密保底单138R保1000W",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
+    boxes:[]
   },
   {
     id:"p8", name:"绝密保底单338R保2888W", cat:"三角洲pc端", price:"338R", desc:"绝密保底单338R保2888W",
     img:"images/jiagebiao.jpg",
     detailImg:"images/jiagebiao.jpg",
-    boxes:[
-    ]
-  },
+    boxes:[]
+  }
 ];
 
 const state = { view:"home", cart:[] };
@@ -422,8 +414,8 @@ function renderHome(){
   main.innerHTML = `
   <section class="section">
     <p class="greeting">亲爱的宝宝 <span class="heart">♡</span> 欢迎来到豆沙了电竞，希望板板们在豆沙了电竞玩得开心～</p>
-     <div class="hero">
-     <img src="images/touxiang.jpg" alt="横幅" class="hero-img">
+    <div class="hero">
+      <img src="images/touxiang.jpg" alt="横幅" class="hero-img">
     </div>
     <div class="services">
       ${SERVICES.map(s=>`
@@ -432,10 +424,27 @@ function renderHome(){
           <div><div class="service-name">${s.name}</div><div class="service-sub">${s.sub}</div></div>
         </button>`).join("")}
     </div>
-  </section>
+  </section>`;
+}
+
+function renderExperience(){
+  const list = PRODUCTS.filter(p => p.name.includes("体验单"));
+  main.innerHTML = `
   <section class="section">
+    <p class="greeting">体验单套餐 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
     <div class="product-grid">
-      ${PRODUCTS.map(p=>productCard(p)).join("")}
+      ${list.map(p=>productCard(p)).join("")}
+    </div>
+  </section>`;
+}
+
+function renderGuarantee(){
+  const list = PRODUCTS.filter(p => p.name.includes("保底单"));
+  main.innerHTML = `
+  <section class="section">
+    <p class="greeting">保底单套餐 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
+    <div class="product-grid">
+      ${list.map(p=>productCard(p)).join("")}
     </div>
   </section>`;
 }
@@ -456,6 +465,13 @@ function productCard(p){
       </div>
     </div>
   </div>`;
+}
+
+function renderView(){
+  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active", b.dataset.view === state.view));
+  if(state.view === "home") renderHome();
+  else if(state.view === "experience") renderExperience();
+  else if(state.view === "guarantee") renderGuarantee();
 }
 
 function openDetail(item){
@@ -539,8 +555,7 @@ document.addEventListener("click", e=>{
 $("#btnBackHome").addEventListener("click", ()=>{
   closeDetail();
   state.view = "home";
-  renderHome();
-  document.querySelectorAll(".nav-item").forEach(b=>b.classList.toggle("active", b.dataset.view==="home"));
+  renderView();
 });
 $("#detailOverlay").addEventListener("click", e=>{ if(e.target===e.currentTarget) closeDetail(); });
 
@@ -548,7 +563,7 @@ document.querySelectorAll(".nav-item").forEach(b=>{
   b.addEventListener("click",()=>{
     state.view = b.dataset.view;
     $("#navMenu").classList.remove("open");
-    renderHome();
+    renderView();
   });
 });
 $("#navToggle").addEventListener("click",()=>$("#navMenu").classList.toggle("open"));
@@ -588,7 +603,7 @@ function showToast(msg="已加入我的购物车 ♡", icon="♡"){
   toastTimer=setTimeout(()=>t.classList.remove("show"),1800);
 }
 
-renderHome();
+renderView();
 </script>
 </body>
 </html>
