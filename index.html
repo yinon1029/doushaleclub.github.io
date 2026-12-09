@@ -277,6 +277,7 @@ footer.site{padding:34px 0 50px;text-align:center;color:var(--rose-500);font-siz
       <button class="nav-item active" data-view="home">首页</button>
       <button class="nav-item" data-view="experience">体验单</button>
       <button class="nav-item" data-view="guarantee">保底单</button>
+      <button class="nav-item" data-view="quwendan">趣味单</button>
     </nav>
   </div>
 </header>
@@ -431,7 +432,7 @@ function renderExperience(){
   const list = PRODUCTS.filter(p => p.name.includes("体验单"));
   main.innerHTML = `
   <section class="section">
-    <p class="greeting">体验单套餐 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
+    <p class="greeting">体验单 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
     <div class="product-grid">
       ${list.map(p=>productCard(p)).join("")}
     </div>
@@ -442,7 +443,18 @@ function renderGuarantee(){
   const list = PRODUCTS.filter(p => p.name.includes("保底单"));
   main.innerHTML = `
   <section class="section">
-    <p class="greeting">保底单套餐 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
+    <p class="greeting">保底单 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
+    <div class="product-grid">
+      ${list.map(p=>productCard(p)).join("")}
+    </div>
+  </section>`;
+}
+
+function renderquwendan(){
+  const list = PRODUCTS.filter(p => p.name.includes("趣味单"));
+  main.innerHTML = `
+  <section class="section">
+    <p class="greeting">趣味单 <span class="heart">♡</span> 选择想要的单加入购物车下单</p>
     <div class="product-grid">
       ${list.map(p=>productCard(p)).join("")}
     </div>
