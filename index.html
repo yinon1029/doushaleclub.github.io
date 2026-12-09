@@ -333,16 +333,16 @@ const SERVICES = [
   {
     id:"s1",
     name:"联系客服", sub:"24H在线接待",
-    img:"assets/service-1.png",
-    detailImg:"assets/service-1-detail.png",
+    img:"images/lianxifangshi.jpg",
+    detailImg:"images/lianxifangshi.jpg",
     title:"联系客服", sub:"CONTACT SUPPORT",
     boxes:[]
   },
   {
     id:"s2",
     name:"KOOK下单", sub:"可以加入kook后到接待大厅点单",
-    img:"assets/service-2.png",
-    detailImg:"assets/service-2-detail.png",
+    img:"images/kookxiadan.jpg",
+    detailImg:"images/kookxiadan.jpg",
     title:"KOOK：39372525", sub:"KOOK：39372525",
     boxes:[]
   },
@@ -450,7 +450,7 @@ function renderGuarantee(){
   </section>`;
 }
 
-function renderquwendan(){
+function renderQuwendan(){
   const list = PRODUCTS.filter(p => p.name.includes("趣味单"));
   main.innerHTML = `
   <section class="section">
@@ -484,6 +484,7 @@ function renderView(){
   if(state.view === "home") renderHome();
   else if(state.view === "experience") renderExperience();
   else if(state.view === "guarantee") renderGuarantee();
+  else if(state.view === "quwendan") renderQuwendan();
 }
 
 function openDetail(item){
@@ -526,7 +527,7 @@ function updateCart(){
   }
   body.innerHTML = state.cart.map(i=>`
     <div class="cart-item">
-      <div class="item-thumb"><img src="images/touxiang.png"></div>
+      <div class="item-thumb"><img src="images/touxiang.jpg"></div>
       <div class="item-info">
         <div class="item-name">${i.name}</div>
         <div class="item-tag">${i.cat}</div>
