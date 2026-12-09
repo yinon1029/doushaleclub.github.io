@@ -498,7 +498,7 @@ function updateCart(){
   }
   body.innerHTML = state.cart.map(i=>`
     <div class="cart-item">
-      <div class="item-thumb">🎀</div>
+      <div class="item-thumb"><img src="images/touxiang.png"></div>
       <div class="item-info">
         <div class="item-name">${i.name}</div>
         <div class="item-tag">${i.cat}</div>
@@ -570,7 +570,7 @@ $("#btnCheckout").addEventListener("click",()=>{
   if(!state.cart.length){ showToast("购物车还是空的哦","💗"); return; }
   const lines = state.cart.map(i=>`· ${i.name}（${i.cat}）× ${i.qty}　${i.price}`);
   const text = "【豆沙了电竞 点单清单】\n" + lines.join("\n");
-  const done = ()=>showToast("清单已复制，快发给接待宝宝吧","✨");
+  const done = ()=>showToast("清单已复制，快发给客服吧","✨");
   if(navigator.clipboard && navigator.clipboard.writeText){
     navigator.clipboard.writeText(text).then(done).catch(done);
   }else{
